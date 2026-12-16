@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="בסבבא">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="claude:search" content="לוח תורנות משפחתי בעברית שבו בני המשפחה בוחרים ערב לבוא לסבא, מתפילת מנחה וערבית ועד תפילת שחרית. לוח חודשי עם תאריך עברי ולועזי, ערבים פנויים ותפוסים, הרשמה בשם, תזכורות ביומן, באימייל ובוואטסאפ, וביטול. ליל שבת סגור להרשמה. עיצוב של דף מחברת: שורות, שוליים אדומים, פתק צהוב ושמות בכתב יד בעט כחול.">
+<meta name="claude:search" content="לוח תורנות משפחתי בעברית שבו בני המשפחה בוחרים ערב לבוא לסבא, מאחרי ערבית ועד לפני שחרית. לוח חודשי עם תאריך עברי ולועזי, ערבים פנויים ותפוסים, הרשמה בשם, תזכורות ביומן, באימייל ובוואטסאפ, וביטול. ליל שבת סגור להרשמה. עיצוב של דף מחברת: שורות, שוליים אדומים, פתק צהוב ושמות בכתב יד בעט כחול.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&family=Playpen+Sans+Hebrew:wght@400;500;600&display=swap" rel="stylesheet">
@@ -260,6 +260,7 @@ input:focus,textarea:focus{border-color:var(--pen);box-shadow:0 0 0 3px #1f3a7a2
  .today .n b{font-size:17px}
  .today .n b::after{inset:-5px -6px}
 }
+.lede b{font-weight:700;color:var(--pen)}.lede .opt{color:#6b6b6b;font-size:.92em}
 </style>
 </head>
 <body>
@@ -268,7 +269,7 @@ input:focus,textarea:focus{border-color:var(--pen);box-shadow:0 0 0 3px #1f3a7a2
  <div class="wrap mast">
   <div>
    <h1 class="logo" aria-label="בסבבא, עם סבא"><span class="lt">בסבבא</span><span class="ls">עם סבא</span></h1>
-   <p class="lede">כל ערב אצל סבא: מנחה וערבית, ארוחת ערב, לימוד או שיחה, לינה (להביא מצעים), ושחרית בבוקר.</p>
+   <p class="lede">ערב ולילה אצל סבא, <b>מאחרי ערבית ועד לפני שחרית</b>: ארוחת ערב, לימוד או שיחה, ולינה (להביא מצעים).<br><span class="opt">אפשר להצטרף גם למנחה וערבית ולשחרית, לא חובה.</span></p>
    <div class="home" id="homeRow" hidden><button class="btn inst" id="instBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 8v7M9 12l3 3 3-3"/></svg>הוספה למסך הבית</button><span>כדי לפתוח את בסבבא בלחיצה אחת, כמו אפליקציה</span></div>
   </div>
   <div class="slips" id="tonight"></div>
@@ -308,7 +309,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
 const WD=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
 const MONTHS=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
-const PLAN='מנחה וערבית, ארוחת ערב, לימוד או שיחה, לינה (להביא מצעים), ושחרית בבוקר.';
+const PLAN='מאחרי ערבית ועד לפני שחרית: ארוחת ערב, לימוד או שיחה, ולינה (להביא מצעים). אפשר להצטרף גם למנחה וערבית ולשחרית, לא חובה.';
 const mk=o=>{try{return new Intl.DateTimeFormat('he-u-ca-hebrew',o)}catch(e){return null}};
 const fD=mk({day:'numeric'}),fM=mk({month:'long'}),fY=mk({year:'numeric'});
 const part=(f,d)=>{try{return f?f.format(d):''}catch(e){return ''}};
@@ -454,7 +455,7 @@ function icsHref(k,name){
  const now=new Date(),z=x=>String(x).padStart(2,'0');
  const stamp=now.getUTCFullYear()+z(now.getUTCMonth()+1)+z(now.getUTCDate())+'T'+z(now.getUTCHours())+z(now.getUTCMinutes())+z(now.getUTCSeconds())+'Z';
  const text=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//basababa//he','BEGIN:VEVENT','UID:'+ymd(d)+'-'+tok()+'@basababa','DTSTAMP:'+stamp,
- 'DTSTART;TZID=Asia/Jerusalem:'+ymd(d)+'T170000','DTEND;TZID=Asia/Jerusalem:'+ymd(n)+'T080000','SUMMARY:'+tx('ערב ולילה אצל סבא'),
+ 'DTSTART;TZID=Asia/Jerusalem:'+ymd(d)+'T180000','DTEND;TZID=Asia/Jerusalem:'+ymd(n)+'T063000','SUMMARY:'+tx('ערב ולילה אצל סבא'),
  'DESCRIPTION:'+tx(hFull(d)+'. '+PLAN+(name?' נרשם/ה: '+name:'')),
  'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+tx('מחר בערב אצל סבא'),'TRIGGER:-P1D','END:VALARM',
  'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+tx('הערב אצל סבא'),'TRIGGER:-PT3H','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
@@ -462,7 +463,7 @@ function icsHref(k,name){
 }
 function gcal(k,name){
  const d=parse(k),n=new Date(d);n.setDate(d.getDate()+1);
- return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('ערב ולילה אצל סבא')+'&dates='+ymd(d)+'T170000/'+ymd(n)+'T080000&ctz=Asia/Jerusalem&details='+encodeURIComponent(hFull(d)+'. '+PLAN+' נרשם/ה: '+name);
+ return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('ערב ולילה אצל סבא')+'&dates='+ymd(d)+'T180000/'+ymd(n)+'T063000&ctz=Asia/Jerusalem&details='+encodeURIComponent(hFull(d)+'. '+PLAN+' נרשם/ה: '+name);
 }
 function waNum(p){let x=String(p||'').replace(/[^\d+]/g,'');if(x.startsWith('+'))x=x.slice(1);else if(x.startsWith('0'))x='972'+x.slice(1);return x.length>=9?x:''}
 function waLink(k,phone){
