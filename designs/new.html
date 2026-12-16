@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בסבבא</title>
+<meta name="theme-color" content="#fbf8ef">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="בסבבא">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="claude:search" content="לוח תורנות משפחתי בעברית שבו בני המשפחה בוחרים ערב לבוא לסבא, מתפילת מנחה וערבית ועד תפילת שחרית. לוח חודשי עם תאריך עברי ולועזי, ערבים פנויים ותפוסים, הרשמה בשם, תזכורות ביומן, באימייל ובוואטסאפ, וביטול. ליל שבת סגור להרשמה. עיצוב של דף מחברת: שורות, שוליים אדומים, פתק צהוב ושמות בכתב יד בעט כחול.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&family=Playpen+Sans+Hebrew:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:#f7f2ea;--paper:#fffdf8;--ink:#2a1d17;--muted:#7a6a5f;
+--rule:#e3d8c8;--cloth:#6b1f26;--cloth2:#561920;
+--gold:#b08a3e;--foil:#e2c27a;--tint:#f6e9e4;--mine:#fbefd9;--accent:#6b1f26;--focus:#b08a3e}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;
+--bg:light-dark(#f7f2ea,#14100e);--paper:light-dark(#fffdf8,#1e1815);--ink:light-dark(#2a1d17,#f0e6d6);--muted:light-dark(#7a6a5f,#a8988a);
+--rule:light-dark(#e3d8c8,#3a2f29);--cloth:light-dark(#6b1f26,#4a1419);--cloth2:light-dark(#561920,#3a0f13);
+--gold:light-dark(#b08a3e,#d4b25c);--foil:#e2c27a;--tint:light-dark(#f6e9e4,#2c1c1c);--mine:light-dark(#fbefd9,#33281a);--accent:light-dark(#6b1f26,#d4b25c);--focus:#b08a3e}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Miriam Libre",Arial,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:max(16px,4vw)}
+.hand{font-family:"Playpen Sans Hebrew","Miriam Libre",cursive}
+
+/* book-cloth band */
+header{color:#f7ecd9;background-color:#6b1f26;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"),repeating-linear-gradient(0deg,#0000 0 2px,#00000014 2px 3px),repeating-linear-gradient(90deg,#0000 0 2px,#ffffff0a 2px 3px),linear-gradient(180deg,#6b1f26,#561920);
+padding-block:clamp(26px,4vw,48px) 0}
+header::after{content:"";display:block;height:9px;margin-top:clamp(24px,3vw,36px);background:repeating-linear-gradient(90deg,#e2c27a 0 5px,#7d2a2f 5px 10px);box-shadow:inset 0 2px 0 #0003}
+.mast{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:760px){.mast{grid-template-columns:1fr}}
+.logo{display:block;width:min(100%,380px);height:auto}
+.lede{margin:14px 0 0;max-width:36ch;color:#f1e2cbe6;font-size:16px}
+
+/* tonight slips, with a ribbon bookmark */
+.slips{display:grid;gap:12px}
+.slip{background:var(--paper);color:var(--ink);border-radius:4px;padding:16px 18px;position:relative;box-shadow:0 1px 0 #0002,0 12px 24px -12px #000a;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.slip::before{content:"";position:absolute;top:-6px;inset-inline-start:22px;width:14px;height:34px;background:var(--gold);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.slip small{display:block;color:var(--muted);font-size:14px;padding-inline-start:26px}
+.slip .who{font-size:22px;line-height:1.25;padding-inline-start:26px;display:block}
+.slip .who.hand{font-weight:600}
+
+.btn{border:0;border-radius:6px;min-height:46px;padding:10px 18px;font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;text-align:center}
+.btn.pri{background:#6b1f26;color:#fbf1e0}
+.btn.pri:hover{background:#561920}
+.btn.sec{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--rule)}
+.btn.sec:hover{box-shadow:inset 0 0 0 1.5px var(--gold)}
+.btn.wa{background:light-dark(#e8f3ec,#1d2b22);color:light-dark(#145c32,#9fdcb5)}
+.btn.danger{background:transparent;color:#b3372f;box-shadow:inset 0 0 0 1.5px #b3372f66}
+.btn:disabled{opacity:.6;cursor:default}
+
+.demo{background:var(--mine);font-size:14px;text-align:center;padding:8px 16px;border-bottom:1px solid var(--rule)}
+
+/* month */
+main{padding-block:clamp(22px,3vw,40px)}
+.bar{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.mon h2{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:700}
+.mon p{margin:4px 0 0;font-size:clamp(18px,2.6vw,22px);color:var(--accent)}
+.nav{display:flex;gap:6px}
+.nav button{min-width:46px;min-height:46px;border:0;border-radius:6px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--rule);font-weight:700;padding:0 14px;font-size:16px}
+.nav button:hover{box-shadow:inset 0 0 0 1.5px var(--gold)}
+.stat{margin:14px 0 16px;font-size:16px;color:var(--muted)}
+.stat b{color:var(--ink);font-size:18px}
+
+/* the ledger */
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.wd{font-size:14px;color:var(--muted);text-align:center;padding:6px 0 8px;font-weight:700}
+.cal{border-top:1px solid var(--rule);border-inline-start:1px solid var(--rule);background:var(--paper)}
+.c{border:0;border-bottom:1px solid var(--rule);border-inline-end:1px solid var(--rule);background:var(--paper);min-height:96px;padding:8px 9px 10px;text-align:start;display:flex;flex-direction:column;gap:6px;position:relative;border-radius:0}
+.c.pad{background:var(--bg)}
+button.c:hover{background:var(--tint)}
+.n{display:flex;justify-content:space-between;align-items:baseline;gap:4px;font-size:14px}
+.n b{font-size:19px;line-height:1;font-weight:700}
+.n span{color:var(--accent);font-weight:700}
+.hm{font-size:12.5px;color:var(--muted);margin-top:-4px}
+.w{font-size:15px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.free .w{color:var(--muted);font-size:14px}
+.free .w::before{content:"+ ";color:var(--gold);font-weight:700}
+.bk .w,.mine .w{font-family:"Playpen Sans Hebrew","Miriam Libre",cursive;font-weight:600;color:var(--ink)}
+.bk::after,.mine::after{content:"";position:absolute;top:-1px;inset-inline-end:10px;width:9px;height:22px;background:var(--gold);clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
+.bk{background:var(--tint)}
+.mine{background:var(--mine)}.mine::after{background:#6b1f26}
+.sh{background:repeating-linear-gradient(135deg,var(--paper) 0 7px,var(--bg) 7px 8px)}
+.sh .w{color:var(--muted);font-size:14px}
+.past{opacity:.5}
+.today .n b{background:#6b1f26;color:#fbf1e0;border-radius:50%;min-width:30px;height:30px;display:inline-grid;place-items:center;margin:-5px -4px -4px 0;font-size:16px}
+
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:12px}
+.key i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-inline-end:6px;border:1px solid var(--rule)}
+
+.reminder{margin:18px 0 0;font-size:15px;color:var(--muted);max-width:70ch}
+
+.msg{grid-column:1/-1;padding:40px 10px;text-align:center;color:var(--muted)}
+
+/* sheet */
+.ov{position:fixed;inset:0;background:#1a0e0bb3;display:none;align-items:flex-end;justify-content:center;z-index:10}
+.ov.on{display:flex}
+.sheet{background:var(--paper);width:100%;max-width:520px;border-radius:10px 10px 0 0;padding:0 20px calc(22px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;box-shadow:0 -10px 40px #0005;border-top:8px solid #6b1f26}
+@media(min-width:640px){.ov{align-items:center}.sheet{border-radius:10px}}
+.sheet h3{margin:20px 0 0;font-size:26px;line-height:1.15}
+.sheet .heb{margin:2px 0 14px;color:var(--accent);font-weight:700;font-size:18px}
+.plan{margin:0 0 6px;color:var(--muted);font-size:15px}
+label{display:block;font-weight:700;margin:14px 0 4px;font-size:16px}
+label small{font-weight:400;color:var(--muted)}
+input,textarea{width:100%;font-size:17px;padding:11px 12px;border-radius:6px;border:1.5px solid var(--rule);background:var(--bg)}
+input:focus,textarea:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px #b08a3e33}
+textarea{min-height:64px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:0 12px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.acts .btn{flex:1 1 170px}
+.bigname{font-size:30px;font-weight:600;margin:4px 0 6px}
+.det p{margin:4px 0}
+.det a{color:var(--accent);font-weight:700}
+.err{color:#b3372f;font-weight:700;margin:10px 0 0;min-height:1em}
+.thanks{font-size:34px;font-weight:600;margin:20px 0 0;color:var(--accent)}
+.remind{margin-top:16px;padding:14px 16px;border:1px solid var(--rule);border-radius:6px;background:var(--bg)}
+.remind h4{margin:0 0 2px;font-size:17px}
+.remind p{margin:0;color:var(--muted);font-size:14.5px}
+.remind .acts{margin-top:12px}
+details{margin-top:16px;color:var(--muted);font-size:15px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.adm{margin-top:clamp(26px,4vw,40px);border-top:2px solid var(--ink);padding-top:16px}
+.adm h3{margin:0 0 4px;font-size:26px}
+.adm .sub{margin:0 0 12px;color:var(--muted);font-size:15px}
+.alist{list-style:none;margin:0;padding:0}
+.alist li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--rule)}
+.alist .dt{min-width:7.5em;font-weight:700}
+.alist .dt small{display:block;font-weight:400;color:var(--accent);font-size:13px}
+.alist .nm{flex:1 1 9em;font-size:17px}
+.alist .nm small{display:block;color:var(--muted);font-size:13px}
+.alist .btn{min-height:40px;padding:6px 12px;font-size:14px}
+.home{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.btn.inst{flex:none;background:transparent;color:var(--foil);box-shadow:inset 0 0 0 1.5px var(--foil);min-height:44px;padding:8px 16px;font-size:16px}
+.btn.inst:hover{background:#ffffff14}
+.btn.inst svg{width:18px;height:18px;flex:none}
+.home span{color:#f1e2cbcc;font-size:14px;max-width:24ch;line-height:1.4}
+.steps{margin:10px 0 0;padding-inline-start:22px;line-height:1.7}
+.steps li{margin-bottom:6px}
+[hidden]{display:none!important}
+.admbar{background:#2a1d17;color:#f7ecd9;font-size:14px;padding:8px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.admbar button{background:transparent;border:1px solid #f7ecd966;color:inherit;border-radius:6px;padding:4px 12px;min-height:36px}
+footer{padding:28px 0 40px;text-align:center}
+.lnk{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:14px;min-height:44px;padding:0 12px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:6px;font-weight:700;display:none;z-index:20;max-width:90vw;text-align:center}
+.toast.on{display:block}
+
+@media(max-width:560px){
+ .wd{font-size:13px}
+ .c{min-height:78px;padding:6px 5px 7px;gap:4px}
+ .n{flex-direction:column;align-items:flex-start;gap:3px;font-size:13px}
+ .n b{font-size:17px}
+ .hm{display:none}
+ .w,.sh .w{font-size:13px}
+ .free .w{font-size:0}.free .w::before{font-size:20px;content:"+"}
+ .bk::after,.mine::after{inset-inline-end:5px;width:7px;height:16px}
+ .today .n b{margin:-4px -3px -3px 0;min-width:26px;height:26px;font-size:15px}
+}
+@media(prefers-reduced-motion:no-preference){.sheet{animation:up .2s ease-out}@keyframes up{from{transform:translateY(24px);opacity:0}}}
+
+/* ===== מחברת ===== */
+:root,:root[data-theme]{color-scheme:light;
+--bg:#d9d2c3;--paper:#fbf8ef;--cell:#fffdf6;--ink:#2b2723;--muted:#6f6a62;--rule:#c9d6e8;--grid:#1f3a7a3d;
+--pen:#1f3a7a;--red:#b3372f;--margin:#e48b8b;--tint:#e8eef9;--mine:#fff1a6;--accent:#1f3a7a;--focus:#1f3a7a;--gold:#1f3a7a}
+body{background:var(--bg);font-family:Alef,Arial,sans-serif;font-size:17px}
+.hand{font-family:"Playpen Sans Hebrew",Alef,cursive}
+.page{max-width:1000px;margin:0 auto;min-height:100vh;position:relative;background-color:var(--paper);
+ background-image:linear-gradient(transparent 0 33px,var(--rule) 33px 34px);background-size:100% 34px;
+ padding-inline-start:clamp(42px,7vw,76px);box-shadow:0 0 0 1px #0000000f,0 20px 50px -30px #0006}
+.page::before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:clamp(30px,5.2vw,58px);width:2px;background:var(--margin);opacity:.75;pointer-events:none}
+.page::after{content:"";position:absolute;top:0;bottom:0;inset-inline-start:clamp(7px,1.6vw,16px);width:15px;pointer-events:none;
+ background:radial-gradient(circle at 50% 50%,var(--bg) 0 6.5px,#0000 7.5px) 0 70px/15px 150px repeat-y}
+.tape{position:absolute;top:-7px;left:50%;width:128px;height:30px;transform:translateX(-50%) rotate(-3deg);background:#efe2b8c9;box-shadow:0 1px 2px #0002;z-index:1}
+.wrap{padding-inline:clamp(12px,3vw,40px)}
+header{background:none;color:var(--ink);padding-block:clamp(30px,4vw,48px) 6px}
+header::after{display:none}
+.logo{margin:0;display:flex;flex-direction:column;align-items:flex-start;width:auto;font-weight:400}
+.logo .lt{font:600 clamp(52px,9vw,78px)/1 "Playpen Sans Hebrew",cursive;color:var(--pen);letter-spacing:1px}
+.logo .ls{font:400 clamp(19px,2.6vw,24px)/1.3 "Playpen Sans Hebrew",cursive;color:var(--muted);transform:rotate(-2deg);margin-top:2px;margin-inline-start:.4em}
+.lede{color:var(--ink);font-size:16px;line-height:34px;margin-top:10px;max-width:40ch}
+.home{margin-top:10px}
+.btn.inst{background:#ffe98a;color:#3b3220;box-shadow:0 2px 0 #0000000f,0 7px 12px -7px #0006;border-radius:0;transform:rotate(1.3deg);font-family:Alef;font-weight:700}
+.btn.inst:hover{background:#ffe070}
+.home span{color:var(--muted)}
+.slips{gap:4px;align-self:end}
+.slip{background:none;box-shadow:none;border-radius:0;padding:6px 4px;border-bottom:1.5px dotted #a9a39a}
+.slip::before{display:none}
+.slip small,.slip .who{padding-inline-start:0}
+.slip small{font-size:14px;color:var(--muted)}
+.slip .who{font-family:"Playpen Sans Hebrew",Alef,cursive;font-size:22px;color:var(--muted)}
+.slip .who.hand{color:var(--pen);font-weight:500;font-size:26px;display:inline-block;position:relative;padding:0 6px}
+.slip:first-child .who.hand::after{content:"";position:absolute;inset:-5px -10px -3px;border:2px solid var(--pen);border-radius:50% 45% 55% 40%;transform:rotate(-4deg);opacity:.7}
+.btn{border-radius:4px;font-family:Alef}
+.btn.pri{background:var(--pen);color:#fff}
+.btn.pri:hover{background:#182e61}
+.btn.sec{box-shadow:inset 0 0 0 1.5px #1f3a7a55}
+.btn.sec:hover{box-shadow:inset 0 0 0 1.5px var(--pen)}
+main{padding-block:clamp(18px,3vw,34px)}
+.bar{border-bottom:2px solid var(--pen)}
+.mon h2{font:600 clamp(30px,5vw,42px)/1.1 "Playpen Sans Hebrew",cursive;color:var(--ink)}
+.mon p{color:var(--muted);font-size:17px}
+.nav button{background:var(--cell);box-shadow:inset 0 0 0 1.5px #1f3a7a55;border-radius:4px}
+.nav button:hover{box-shadow:inset 0 0 0 1.5px var(--pen)}
+.stat{color:var(--muted)}
+.wd{color:var(--pen);background:var(--paper)}
+.cal{border-top:1.5px solid var(--grid);border-inline-start:1.5px solid var(--grid);background:var(--cell);box-shadow:0 1px 0 #0000000a}
+.c{background:var(--cell);border-bottom:1.5px solid var(--grid);border-inline-end:1.5px solid var(--grid)}
+.c.pad{background:transparent}
+button.c:hover{background:#f1f5fc}
+.n b{font-weight:700;color:var(--ink)}
+.n span{color:var(--pen);font-weight:400}
+.free .w{color:var(--muted)}
+.free .w::before{color:var(--pen)}
+.bk,.mine{background:var(--cell)}
+.bk::after,.mine::after{display:none}
+.bk .w,.mine .w{font-family:"Playpen Sans Hebrew",Alef,cursive;font-weight:500;color:var(--pen);font-size:17px}
+.mine .w{background:linear-gradient(transparent 35%,#ffe98acc 35% 88%,transparent 88%);align-self:flex-start;padding:0 3px}
+.sh{background:var(--cell)}
+.sh:not(.fri){background:repeating-linear-gradient(135deg,var(--cell) 0 7px,#f0ece2 7px 8px)}
+.fri{background:linear-gradient(to top left,var(--cell) calc(50% - 1px),#b3372f55 calc(50% - 1px) calc(50% + .5px),var(--cell) calc(50% + .5px))}
+.fri .w{font-family:"Playpen Sans Hebrew",Alef,cursive;color:var(--red);font-size:14px}
+.past{opacity:.45}
+.today .n b{background:none;color:var(--red);position:relative;border-radius:0;min-width:0;height:auto;display:inline;margin:0;font-size:19px}
+.today .n b::after{content:"";position:absolute;inset:-6px -8px;border:2px solid var(--red);border-radius:48% 52% 45% 55%;transform:rotate(-6deg);opacity:.8}
+.key{color:var(--muted)}
+.key i{border-color:var(--grid)}
+.reminder{color:var(--muted)}
+.sheet{background:var(--paper);background-image:linear-gradient(transparent 0 33px,#c9d6e866 33px 34px);background-size:100% 34px;border-top:0;border-radius:4px 4px 0 0;position:relative;overflow:auto}
+@media(min-width:640px){.sheet{border-radius:4px}}
+.sheet h3{font:600 28px/1.2 "Playpen Sans Hebrew",cursive;color:var(--pen)}
+.sheet .heb{color:var(--muted);font-weight:400}
+input,textarea{background:var(--cell);border-color:#1f3a7a40;border-radius:4px}
+input:focus,textarea:focus{border-color:var(--pen);box-shadow:0 0 0 3px #1f3a7a26}
+.bigname,.thanks{font-family:"Playpen Sans Hebrew",cursive;color:var(--pen)}
+.remind{background:var(--cell);border-color:#1f3a7a33;border-radius:4px}
+.det a{color:var(--pen)}
+.adm{border-top:2px solid var(--pen)}
+.adm h3{font-family:"Playpen Sans Hebrew",cursive}
+.alist li{border-bottom:1px dotted #a9a39a}
+.alist .dt small{color:var(--pen)}
+.toast{background:var(--pen);color:#fff;border-radius:4px}
+@media(max-width:760px){.slips{margin-top:6px}}
+@media(max-width:560px){
+ .page{padding-inline-start:34px}
+ .page::before{inset-inline-start:25px}
+ .page::after{inset-inline-start:5px;width:13px;background-size:13px 150px}
+ .wrap{padding-inline:8px 10px}
+ .bk .w,.mine .w{font-size:14px}
+ .fri .w{font-size:12px}
+ .today .n b{font-size:17px}
+ .today .n b::after{inset:-5px -6px}
+}
+</style>
+</head>
+<body>
+<div class="page"><i class="tape" aria-hidden="true"></i>
+<header>
+ <div class="wrap mast">
+  <div>
+   <h1 class="logo" aria-label="בסבבא, עם סבא"><span class="lt">בסבבא</span><span class="ls">עם סבא</span></h1>
+   <p class="lede">כל ערב אצל סבא: מנחה וערבית, ארוחת ערב, לימוד או שיחה, לינה (להביא מצעים), ושחרית בבוקר.</p>
+   <div class="home" id="homeRow" hidden><button class="btn inst" id="instBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 8v7M9 12l3 3 3-3"/></svg>הוספה למסך הבית</button><span>כדי לפתוח את בסבבא בלחיצה אחת, כמו אפליקציה</span></div>
+  </div>
+  <div class="slips" id="tonight"></div>
+ </div>
+</header>
+<div class="admbar" id="admbar" hidden><span>מצב מנהל: לחיצה על ערב פותחת עריכה</span><button id="admOut">יציאה</button></div>
+<div class="demo" id="demo" hidden>תצוגה לדוגמה: ההרשמות כאן נשמרות רק במכשיר הזה. סיסמת המנהל בתצוגה: 1234.</div>
+<main class="wrap">
+ <div class="bar">
+  <div class="mon"><h2 id="mTitle">טוען…</h2><p id="mHeb"></p></div>
+  <div class="nav">
+   <button id="prev" aria-label="החודש הקודם">→</button>
+   <button id="now">היום</button>
+   <button id="next" aria-label="החודש הבא">←</button>
+  </div>
+ </div>
+ <p class="stat" id="stat"></p>
+ <div class="grid" id="wd"></div>
+ <div class="grid cal" id="cal"><div class="msg">טוען את הלוח…</div></div>
+ <div class="key"><span><i style="background:var(--cell)"></i>פנוי, לחצו כדי להירשם</span><span><i style="background:var(--tint)"></i>תפוס</span><span><i style="background:var(--mine)"></i>הערבים שלי</span><span><i style="background:linear-gradient(to top left,var(--cell) calc(50% - 1px),#b3372f calc(50% - 1px) calc(50% + 1px),var(--cell) calc(50% + 1px))"></i>ליל שבת</span></div>
+
+ <section class="adm" id="adm" hidden><h3>כל ההרשמות החודש</h3><p class="sub" id="admSub"></p><ul class="alist" id="alist"></ul></section>
+
+ <p class="reminder">אחרי ההרשמה אפשר לשמור את הערב ביומן של הטלפון, עם התראה יום לפני ועוד אחת בצהריים של אותו יום. מי שרושם אימייל מקבל גם תזכורת במייל, ויש כפתור ששולח תזכורת בוואטסאפ.</p>
+</main>
+<footer><button class="lnk" id="admBtn">ניהול</button></footer>
+</div>
+<div class="ov" id="ov"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const WD=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+const MONTHS=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+const PLAN='מנחה וערבית, ארוחת ערב, לימוד או שיחה, לינה (להביא מצעים), ושחרית בבוקר.';
+const mk=o=>{try{return new Intl.DateTimeFormat('he-u-ca-hebrew',o)}catch(e){return null}};
+const fD=mk({day:'numeric'}),fM=mk({month:'long'}),fY=mk({year:'numeric'});
+const part=(f,d)=>{try{return f?f.format(d):''}catch(e){return ''}};
+/* Hebrew numerals for day and year, in case the browser prints digits */
+const LET=[[400,'ת'],[300,'ש'],[200,'ר'],[100,'ק'],[90,'צ'],[80,'פ'],[70,'ע'],[60,'ס'],[50,'נ'],[40,'מ'],[30,'ל'],[20,'כ'],[10,'י'],[9,'ט'],[8,'ח'],[7,'ז'],[6,'ו'],[5,'ה'],[4,'ד'],[3,'ג'],[2,'ב'],[1,'א']];
+function gem(n){n%=1000;let s='';for(const[v,l]of LET){while(n>=v){if(n===15){s+='טו';n=0;break}if(n===16){s+='טז';n=0;break}s+=l;n-=v}}return s.length>1?s.slice(0,-1)+'״'+s.slice(-1):s+'׳'}
+const fixNum=t=>/\d/.test(t)?gem(parseInt(t.replace(/\D/g,''),10)):t;
+const hDay=d=>fixNum(part(fD,d));
+const hMon=d=>part(fM,d);
+const hYear=d=>fixNum(part(fY,d));
+const hFull=d=>{const a=hDay(d),b=hMon(d);return a&&b?a+' ב'+b+' '+hYear(d):''};
+const ls={get(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def}catch(e){return def}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const tok=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);
+const longDate=d=>'יום '+DAYS[d.getDay()]+', '+d.getDate()+' ב'+MONTHS[d.getMonth()]+' '+d.getFullYear();
+const first=n=>String(n).trim().split(/\s+/)[0];
+
+/* storage: Google Apps Script when served from it, otherwise a demo on this device */
+const API='https://script.google.com/macros/s/AKfycbwqlArqjVCdDgz1HEHErtOIkB-RZlE_8_skwU6ZcdWXAsGCQZ2jTedhiHFOfID6ejhILg/exec';
+const gas=!!(window.google&&google.script&&google.script.run);
+/* the shared page (outside Google and outside the Claude preview) talks to the same sheet through the API */
+const remote=!gas&&/^https?:$/.test(location.protocol)&&!/(^|\.)(claude\.ai|claudeusercontent\.com|claude\.site|anthropic\.com)$|^localhost$|^127\./.test(location.hostname);
+const live=gas||remote;
+const rpc=(action,arg)=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,arg}),credentials:'omit',redirect:'follow',cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(j=>{if(!j||j.ok!==true)throw new Error((j&&j.err)||'api');return j.data});
+const call=(fn,arg)=>remote?rpc(fn==='getBookings'?'list':fn,arg):new Promise((res,rej)=>{google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](arg)});
+/* ההרשמה נפתחת מהיום הזה. בגרסה האמיתית התאריך נלקח מ־START_DATE ב־Code.gs */
+let startK='2026-12-20';
+const demo={
+ list(){return Promise.resolve(ls.get('sabaDemo3',[]))},
+ book(b){const d=ls.get('sabaDemo3',[]);if(d.some(r=>r.date===b.date))return Promise.resolve({ok:false,taken:true,msg:'מישהו כבר נרשם לערב הזה'});d.push({date:b.date,name:b.name,phone:b.phone,note:b.note,token:b.token});ls.set('sabaDemo3',d);return Promise.resolve({ok:true})},
+ cancel(c){const d=ls.get('sabaDemo3',[]);const i=d.findIndex(r=>r.date===c.date&&((c.token&&r.token===c.token)||(c.name&&r.name.trim()===c.name.trim())));if(i<0)return Promise.resolve({ok:false,msg:'השם לא תואם להרשמה'});d.splice(i,1);ls.set('sabaDemo3',d);return Promise.resolve({ok:true})}
+};
+demo.adminCheck=c=>Promise.resolve(c==='1234'?{ok:true}:{ok:false,msg:'הסיסמה לא נכונה (בתצוגה: 1234)'});
+demo.adminList=c=>demo.list().then(rows=>({ok:c==='1234',rows}));
+demo.adminSet=o=>{if(o.code!=='1234')return Promise.resolve({ok:false,msg:'הסיסמה לא נכונה'});const d=ls.get('sabaDemo3',[]).filter(r=>r.date!==o.date);d.push(o.block?{date:o.date,name:o.name||'סגור',blocked:true}:{date:o.date,name:o.name,phone:o.phone,email:o.email,note:o.note});ls.set('sabaDemo3',d);return Promise.resolve({ok:true})};
+demo.adminCancel=o=>{if(o.code!=='1234')return Promise.resolve({ok:false,msg:'הסיסמה לא נכונה'});ls.set('sabaDemo3',ls.get('sabaDemo3',[]).filter(r=>r.date!==o.date));return Promise.resolve({ok:true})};
+const api=live?{list:()=>call('getBookings'),book:b=>call('book',b),cancel:c=>call('cancel',c),adminCheck:c=>call('adminCheck',c),adminList:c=>call('adminList',c),adminSet:o=>call('adminSet',o),adminCancel:o=>call('adminCancel',o)}:demo;
+const sess={get(){try{return sessionStorage.getItem('sabaAdm')||''}catch(e){return ''}},set(v){try{v?sessionStorage.setItem('sabaAdm',v):sessionStorage.removeItem('sabaAdm')}catch(e){}}};
+let adminCode=sess.get(),adminRows={};
+if(!live)$('#demo').hidden=false;
+let appUrl='';
+if(gas)call('appUrl').then(u=>{appUrl=u||''}).catch(()=>{});
+if(live)call('startDate').then(s=>{if(/^\d{4}-\d{2}-\d{2}$/.test(s||'')&&s!==startK){startK=s;if(loaded)render()}}).catch(()=>{});
+
+let today=new Date();today.setHours(0,0,0,0);
+let todayK=key(today);
+let view=new Date(today.getFullYear(),today.getMonth(),1);
+let book={};let loaded=false;
+const mine=()=>ls.get('sabaMine',{});
+
+$('#wd').innerHTML=WD.map(w=>'<div class="wd">'+w+'</div>').join('');
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),3200)}
+
+function load(quiet){
+ const timer=setTimeout(()=>{if(!loaded)$('#cal').innerHTML='<div class="msg">הלוח לא נטען. בדקו את החיבור ונסו לרענן את הדף.</div>'},12000);
+ return api.list().then(rows=>{clearTimeout(timer);book={};(rows||[]).forEach(r=>{if(r&&r.date)book[r.date]=r});loaded=true;render();loadAdmin()}).catch(()=>{clearTimeout(timer);if(!quiet&&!loaded)$('#cal').innerHTML='<div class="msg">הלוח לא נטען. נסו לרענן את הדף.</div>'});
+}
+
+function slip(d,label){
+ const k=key(d),b=book[k],sub=label+' · '+hDay(d)+' ב'+hMon(d);
+ if(d.getDay()===5)return '<div class="slip"><div><small>'+esc(sub)+'</small><span class="who">ליל שבת</span></div></div>';
+ if(!b&&k<startK)return '<div class="slip"><div><small>'+esc(sub)+'</small><span class="who">עוד לא פתוח להרשמה</span></div></div>';
+ if(b)return '<div class="slip"><div><small>'+esc(sub)+'</small><span class="who hand">'+esc(b.name)+'</span></div></div>';
+ return '<div class="slip"><div><small>'+esc(sub)+'</small><span class="who">עוד פנוי</span></div><button class="btn pri" data-k="'+k+'">אני מגיע/ה</button></div>';
+}
+
+function render(){
+ const now=new Date();now.setHours(0,0,0,0);
+ if(key(now)!==todayK){today=now;todayK=key(now)}
+ const tm=new Date(today);tm.setDate(today.getDate()+1);
+ $('#tonight').innerHTML=loaded?slip(today,'הערב')+slip(tm,'מחר בערב'):'';
+ const y=view.getFullYear(),m=view.getMonth(),days=new Date(y,m+1,0).getDate();
+ const f=new Date(y,m,1),l=new Date(y,m,days);
+ $('#mTitle').textContent=MONTHS[m]+' '+y;
+ const m1=hMon(f),m2=hMon(l),y1=hYear(f),y2=hYear(l);
+ $('#mHeb').textContent=m1?(m1===m2?m1+' '+y2:(y1===y2?m1+' · '+m2+' '+y2:m1+' '+y1+' · '+m2+' '+y2)):'';
+ const my=mine();
+ let html='';
+ for(let i=0;i<f.getDay();i++)html+='<div class="c pad"></div>';
+ let free=0,taken=0;
+ for(let d=1;d<=days;d++){
+  const dt=new Date(y,m,d),k=key(dt),b=book[k],fri=dt.getDay()===5,past=k<todayK,soon=!past&&k<startK;
+  let cls='c',word='',click=true,aria='';
+  if(fri){cls+=' sh fri';word='ליל שבת';click=false;aria='ליל שבת'}
+  else if(b&&b.blocked){cls+=' sh';word=b.name||'סגור';click=!!adminCode;aria='סגור'}
+  else if(b){cls+=my[k]?' mine':' bk';word=b.name;if(!past)taken++;aria='תפוס, '+b.name}
+  else if(past){click=!!adminCode;aria='עבר'}
+  else if(soon){cls+=' sh';word='לא פתוח';click=!!adminCode;aria='עוד לא פתוח להרשמה'}
+  else{cls+=' free';word='פנוי';free++;aria='פנוי'}
+  if(past)cls+=' past';
+  if(k===todayK)cls+=' today';
+  const hd=hDay(dt),newMonth=hd==='א׳'||d===1;
+  const inner='<div class="n"><b>'+d+'</b><span>'+esc(hd)+'</span></div>'+(newMonth?'<div class="hm">'+esc(hMon(dt))+'</div>':'')+'<div class="w">'+esc(word)+'</div>';
+  const lab=esc(longDate(dt)+', '+hFull(dt)+', '+aria);
+  html+=click?'<button class="'+cls+'" data-k="'+k+'" aria-label="'+lab+'">'+inner+'</button>':'<div class="'+cls+'" aria-label="'+lab+'">'+inner+'</div>';
+ }
+ const cells=f.getDay()+days,rest=(7-cells%7)%7;
+ for(let i=0;i<rest;i++)html+='<div class="c pad"></div>';
+ $('#cal').innerHTML=html;
+ const ended=key(l)<todayK;
+ renderAdmin();$('#admBtn').textContent=adminCode?'יציאה ממצב מנהל':'ניהול';
+ $('#stat').innerHTML=ended?'החודש הזה כבר עבר.':free?'נשארו <b>'+free+'</b> ערבים פנויים החודש, ו־<b>'+taken+'</b> כבר תפוסים.':'כל הערבים החודש תפוסים. תודה לכולם.';
+ if(startK>todayK&&startK<=key(l))$('#stat').innerHTML='ההרשמה נפתחת ב'+esc(longDate(parse(startK)))+' ('+esc(hFull(parse(startK)))+'). '+$('#stat').innerHTML;
+}
+
+function openSheet(html){$('#sheet').innerHTML=html;$('#ov').classList.add('on');const f=$('#sheet input,#sheet .btn');if(f)f.focus()}
+function close(){$('#ov').classList.remove('on')}
+
+function head(d){return '<h3>'+esc(longDate(d))+'</h3><p class="heb">'+esc(hFull(d))+'</p>'}
+
+function openDay(k){
+ if(adminCode)return openAdmin(k);
+ const d=parse(k),b=book[k];
+ if(d.getDay()===5)return;
+ if(b)return showBooked(k);
+ if(k<todayK||k<startK)return;
+ const n=ls.get('sabaName',''),p=ls.get('sabaPhone',''),em=ls.get('sabaEmail','');
+ openSheet(head(d)+'<p class="plan">'+PLAN+'</p>'+
+ '<form id="f"><label for="nm">השם שלך</label><input id="nm" required maxlength="40" autocomplete="name" value="'+esc(n)+'" placeholder="למשל: יוסי ורחל">'+
+ '<div class="two"><div><label for="ph">טלפון <small>(לוואטסאפ, לא חובה)</small></label><input id="ph" type="tel" inputmode="tel" dir="ltr" maxlength="20" autocomplete="tel" value="'+esc(p)+'"></div>'+
+ '<div><label for="em">אימייל <small>(לתזכורת, לא חובה)</small></label><input id="em" type="email" dir="ltr" maxlength="80" autocomplete="email" value="'+esc(em)+'"></div></div>'+
+ '<label for="nt">הערה <small>(לא חובה)</small></label><textarea id="nt" maxlength="200" placeholder="למשל: אגיע עם הילדים, אביא ארוחת ערב"></textarea>'+
+ '<p class="err" id="er"></p><div class="acts"><button class="btn pri" type="submit" id="go">רשמו אותי לערב הזה</button><button class="btn sec" type="button" data-x>סגירה</button></div></form>');
+ $('#f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('#nm').value.trim(),phone=$('#ph').value.trim(),email=$('#em').value.trim(),note=$('#nt').value.trim();
+  if(!name){$('#er').textContent='כתבו את השם שלכם';$('#nm').focus();return}
+  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$('#er').textContent='כתובת האימייל לא נראית תקינה';$('#em').focus();return}
+  const t=tok(),go=$('#go'),label=go.textContent;go.disabled=true;go.textContent='רושם…';
+  api.book({date:k,heb:hFull(d),name,phone,email,note,token:t}).then(r=>{
+   if(r&&r.ok){const my=mine();my[k]=t;ls.set('sabaMine',my);ls.set('sabaName',name);ls.set('sabaPhone',phone);ls.set('sabaEmail',email);book[k]={date:k,name,phone,note};render();done(k,name,phone,email)}
+   else{$('#er').textContent=(r&&r.msg)||'לא הצלחנו לרשום. נסו שוב.';go.disabled=false;go.textContent=label;if(r&&r.taken)load(true)}
+  }).catch(()=>{$('#er').textContent='אין חיבור כרגע. נסו שוב בעוד רגע.';go.disabled=false;go.textContent=label});
+ });
+}
+
+/* reminders: phone calendar file with two alerts, Google Calendar, WhatsApp */
+const ymd=x=>x.getFullYear()+pad(x.getMonth()+1)+pad(x.getDate());
+function icsHref(k,name){
+ if(!live)return '';
+ const d=parse(k),n=new Date(d);n.setDate(d.getDate()+1);
+ const tx=v=>String(v).replace(/[\\;,]/g,m=>'\\'+m).replace(/[\r\n]+/g,' ');
+ const now=new Date(),z=x=>String(x).padStart(2,'0');
+ const stamp=now.getUTCFullYear()+z(now.getUTCMonth()+1)+z(now.getUTCDate())+'T'+z(now.getUTCHours())+z(now.getUTCMinutes())+z(now.getUTCSeconds())+'Z';
+ const text=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//basababa//he','BEGIN:VEVENT','UID:'+ymd(d)+'-'+tok()+'@basababa','DTSTAMP:'+stamp,
+ 'DTSTART;TZID=Asia/Jerusalem:'+ymd(d)+'T170000','DTEND;TZID=Asia/Jerusalem:'+ymd(n)+'T080000','SUMMARY:'+tx('ערב ולילה אצל סבא'),
+ 'DESCRIPTION:'+tx(hFull(d)+'. '+PLAN+(name?' נרשם/ה: '+name:'')),
+ 'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+tx('מחר בערב אצל סבא'),'TRIGGER:-P1D','END:VALARM',
+ 'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+tx('הערב אצל סבא'),'TRIGGER:-PT3H','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ return 'data:text/calendar;charset=utf-8,'+encodeURIComponent(text);
+}
+function gcal(k,name){
+ const d=parse(k),n=new Date(d);n.setDate(d.getDate()+1);
+ return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('ערב ולילה אצל סבא')+'&dates='+ymd(d)+'T170000/'+ymd(n)+'T080000&ctz=Asia/Jerusalem&details='+encodeURIComponent(hFull(d)+'. '+PLAN+' נרשם/ה: '+name);
+}
+function waNum(p){let x=String(p||'').replace(/[^\d+]/g,'');if(x.startsWith('+'))x=x.slice(1);else if(x.startsWith('0'))x='972'+x.slice(1);return x.length>=9?x:''}
+function waLink(k,phone){
+ const d=parse(k);
+ const t='תזכורת: '+longDate(d)+' ('+hFull(d)+') אני אצל סבא. '+PLAN;
+ return 'https://wa.me/'+waNum(phone)+'?text='+encodeURIComponent(t);
+}
+function remindBox(k,name,phone){
+ const ic=icsHref(k,name);
+ return '<div class="remind"><h4>תזכורת לטלפון</h4><p>הקובץ נפתח ביומן של הטלפון, עם התראה יום לפני ועוד אחת בצהריים של אותו יום.</p><div class="acts">'+
+ (ic?'<a class="btn pri" href="'+esc(ic)+'" download="basababa.ics">שמירה ביומן עם התראה</a>':'')+
+ '<a class="btn sec" href="'+esc(gcal(k,name))+'" target="_blank" rel="noopener">יומן Google</a>'+
+ '<a class="btn wa" href="'+esc(waLink(k,phone))+'" target="_blank" rel="noopener">תזכורת בוואטסאפ</a></div></div>';
+}
+
+function done(k,name,phone,email){
+ const d=parse(k);
+ openSheet('<p class="thanks hand">תודה, '+esc(first(name))+'</p><h3>'+esc(longDate(d))+'</h3><p class="heb">'+esc(hFull(d))+'</p>'+
+ '<p class="plan">'+(email?'תזכורת תגיע גם לאימייל, יום לפני ובבוקר של אותו יום.':'רוצים גם תזכורת במייל? אפשר לרשום אימייל בהרשמה הבאה.')+'</p>'+
+ remindBox(k,name,phone)+
+ '<div class="acts"><button class="btn sec" type="button" data-x>סגירה</button></div>');
+}
+
+/* ---------- admin ---------- */
+function waHost(k,name,phone){
+ const d=parse(k);
+ return 'https://wa.me/'+waNum(phone)+'?text='+encodeURIComponent('היי '+first(name)+', תזכורת מבסבבא: '+longDate(d)+' ('+hFull(d)+') את/ה אצל סבא. '+PLAN+' תודה!');
+}
+function setAdmin(code){adminCode=code;sess.set(code);$('#admbar').hidden=!code;$('#adm').hidden=!code;if(!code){adminRows={}}render();loadAdmin()}
+function loadAdmin(){
+ if(!adminCode){$('#adm').hidden=true;$('#admbar').hidden=true;return}
+ api.adminList(adminCode).then(r=>{if(!r||!r.ok){setAdmin('');toast('יצאת ממצב מנהל');return}adminRows={};(r.rows||[]).forEach(x=>adminRows[x.date]=x);$('#admbar').hidden=false;$('#adm').hidden=false;renderAdmin()}).catch(()=>{});
+}
+function renderAdmin(){
+ if(!adminCode)return;
+ const y=view.getFullYear(),m=view.getMonth(),pre=y+'-'+pad(m+1)+'-';
+ const rows=Object.values(adminRows).filter(r=>r.date.startsWith(pre)).sort((a,b)=>a.date<b.date?-1:1);
+ $('#admSub').textContent=MONTHS[m]+' '+y+' · '+rows.filter(r=>!r.blocked).length+' הרשמות';
+ $('#alist').innerHTML=rows.length?rows.map(r=>{const d=parse(r.date);
+  const wa=!r.blocked&&waNum(r.phone)?'<a class="btn wa" href="'+esc(waHost(r.date,r.name,r.phone))+'" target="_blank" rel="noopener">וואטסאפ</a>':'';
+  return '<li><span class="dt">'+d.getDate()+' ב'+MONTHS[d.getMonth()]+' · '+DAYS[d.getDay()]+'<small>'+esc(hFull(d))+'</small></span><span class="nm">'+(r.blocked?'סגור: '+esc(r.name):esc(r.name))+'<small dir="ltr">'+esc([r.phone,r.email].filter(Boolean).join(' · '))+'</small></span>'+wa+'<button class="btn sec" data-k="'+r.date+'">עריכה</button></li>'}).join(''):'<li>אין עדיין הרשמות בחודש הזה.</li>';
+}
+function openAdminLogin(){
+ if(adminCode){setAdmin('');toast('יצאת ממצב מנהל');return}
+ openSheet('<h3>כניסת מנהל</h3><p class="plan">כאן אפשר לראות את כל ההרשמות, לערוך, לבטל, לסגור ערב ולשלוח תזכורות.</p><form id="lf"><label for="pw">סיסמה</label><input id="pw" type="password" autocomplete="current-password" required><p class="err" id="er"></p><div class="acts"><button class="btn pri" type="submit">כניסה</button><button class="btn sec" type="button" data-x>סגירה</button></div></form>');
+ $('#lf').addEventListener('submit',e=>{e.preventDefault();const c=$('#pw').value.trim();
+  api.adminCheck(c).then(r=>{if(r&&r.ok){close();setAdmin(c);toast('נכנסת למצב מנהל')}else $('#er').textContent=(r&&r.msg)||'הסיסמה לא נכונה'}).catch(()=>{$('#er').textContent='אין חיבור כרגע'})});
+}
+function openAdmin(k){
+ const d=parse(k),r=adminRows[k]||book[k]||{},blocked=!!r.blocked,has=!!(r.name&&!blocked);
+ openSheet(head(d)+'<p class="plan">מצב מנהל'+(blocked?' · הערב סגור':'')+'</p>'+
+ '<form id="af"><label for="anm">שם</label><input id="anm" maxlength="40" value="'+esc(blocked?'':r.name||'')+'">'+
+ '<div class="two"><div><label for="aph">טלפון</label><input id="aph" type="tel" dir="ltr" maxlength="20" value="'+esc(blocked?'':r.phone||'')+'"></div><div><label for="aem">אימייל</label><input id="aem" type="email" dir="ltr" maxlength="80" value="'+esc(blocked?'':r.email||'')+'"></div></div>'+
+ '<label for="ant">הערה</label><textarea id="ant" maxlength="200">'+esc(blocked?'':r.note||'')+'</textarea>'+
+ '<p class="err" id="er"></p><div class="acts"><button class="btn pri" type="submit">'+(has?'שמירת השינויים':'רישום לערב הזה')+'</button></div></form>'+
+ '<div class="acts">'+(has&&waNum(r.phone)?'<a class="btn wa" href="'+esc(waHost(k,r.name,r.phone))+'" target="_blank" rel="noopener">תזכורת בוואטסאפ</a>':'')+
+ (has?'<button class="btn danger" id="acx">ביטול ההרשמה</button>':'')+
+ (blocked?'<button class="btn sec" id="aopen">פתיחת הערב להרשמה</button>':(!has?'<button class="btn sec" id="ablk">סגירת הערב</button>':''))+
+ '<button class="btn sec" type="button" data-x>סגירה</button></div>');
+ const after=r2=>{if(r2&&r2.ok){close();load(true);toast('נשמר')}else $('#er').textContent=(r2&&r2.msg)||'לא הצלחנו לשמור'};
+ const fail=()=>{$('#er').textContent='אין חיבור כרגע. נסו שוב.'};
+ $('#af').addEventListener('submit',e=>{e.preventDefault();const name=$('#anm').value.trim();if(!name){$('#er').textContent='כתבו שם';return}
+  api.adminSet({code:adminCode,date:k,heb:hFull(d),name,phone:$('#aph').value.trim(),email:$('#aem').value.trim(),note:$('#ant').value.trim()}).then(after).catch(fail)});
+ const cx=$('#acx');if(cx)cx.addEventListener('click',()=>{if(cx.dataset.sure){api.adminCancel({code:adminCode,date:k}).then(after).catch(fail)}else{cx.dataset.sure=1;cx.textContent='ללחוץ שוב כדי לבטל'}});
+ const op=$('#aopen');if(op)op.addEventListener('click',()=>api.adminCancel({code:adminCode,date:k}).then(after).catch(fail));
+ const bl=$('#ablk');if(bl)bl.addEventListener('click',()=>api.adminSet({code:adminCode,date:k,heb:hFull(d),block:true,name:$('#ant').value.trim()||'סגור'}).then(after).catch(fail));
+}
+
+function showBooked(k){
+ const d=parse(k),b=book[k],my=mine(),isMine=!!my[k],past=k<todayK;
+ const phone=b.phone?'<p>טלפון: <a dir="ltr" href="tel:'+esc(b.phone.replace(/[^\d+]/g,''))+'">'+esc(b.phone)+'</a></p>':'';
+ const note=b.note?'<p>'+esc(b.note)+'</p>':'';
+ let tail='';
+ if(past)tail='<div class="acts"><button class="btn sec" data-x>סגירה</button></div>';
+ else if(isMine)tail=remindBox(k,b.name,b.phone)+'<p class="err" id="er"></p><div class="acts"><button class="btn danger" id="cx">ביטול ההרשמה שלי</button><button class="btn sec" data-x>סגירה</button></div>';
+ else tail='<div class="acts"><button class="btn sec" data-x>סגירה</button></div><details><summary>נרשמתם ממכשיר אחר ורוצים לבטל?</summary><label for="cn">כתבו את השם בדיוק כפי שנרשם</label><input id="cn" maxlength="40"><p class="err" id="er"></p><button class="btn danger" id="cx" style="width:100%">ביטול ההרשמה</button></details>';
+ openSheet(head(d)+'<p class="bigname hand">'+esc(b.name)+'</p><div class="det">'+phone+note+'</div>'+tail);
+ const cx=$('#cx');
+ if(cx)cx.addEventListener('click',()=>{
+  const nm=isMine?'':($('#cn').value||'').trim();
+  if(!isMine&&!nm){$('#er').textContent='כתבו את השם';return}
+  cx.disabled=true;
+  api.cancel({date:k,token:my[k]||'',name:nm}).then(r=>{
+   if(r&&r.ok){const m2=mine();delete m2[k];ls.set('sabaMine',m2);delete book[k];render();close();toast('ההרשמה בוטלה, והערב פנוי שוב.')}
+   else{$('#er').textContent=(r&&r.msg)||'לא הצלחנו לבטל.';cx.disabled=false}
+  }).catch(()=>{$('#er').textContent='אין חיבור כרגע. נסו שוב.';cx.disabled=false});
+ });
+}
+
+document.addEventListener('click',e=>{
+ const x=e.target.closest('[data-x]');if(x){close();return}
+ const k=e.target.closest('[data-k]');if(k&&loaded){openDay(k.dataset.k);return}
+ if(e.target===$('#ov'))close();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('#admBtn').addEventListener('click',openAdminLogin);
+$('#admOut').addEventListener('click',()=>{setAdmin('');toast('יצאת ממצב מנהל')});
+$('#prev').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);render()});
+$('#next').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);render()});
+$('#now').addEventListener('click',()=>{view=new Date(today.getFullYear(),today.getMonth(),1);render()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load(true)});
+setInterval(()=>{if(!document.hidden&&!$('#ov').classList.contains('on'))load(true)},45000);
+render();load();
+
+/* הוספה למסך הבית */
+(function(){
+ if(!remote)return;
+ const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+ const row=$('#homeRow');if(!row||standalone())return;
+ let deferred=null;
+ row.hidden=false;
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
+ addEventListener('appinstalled',()=>{row.hidden=true;deferred=null;toast('בסבבא נוסף למסך הבית')});
+ const ua=navigator.userAgent;
+ const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const inApp=/FBAN|FBAV|Instagram|Line\/|WhatsApp|Telegram|wv\)/.test(ua);
+ const help=()=>{
+  let body;
+  if(ios)body='<ol class="steps"><li>פותחים את הקישור בספארי.</li><li>לוחצים על כפתור השיתוף (ריבוע עם חץ למעלה) בתחתית המסך.</li><li>גוללים ובוחרים «הוסף למסך הבית», ואז «הוסף».</li></ol>';
+  else body='<ol class="steps">'+(inApp?'<li>אם הדף נפתח בתוך וואטסאפ, לוחצים על ⋮ למעלה ובוחרים «פתיחה ב־Chrome».</li>':'')+'<li>בכרום, לוחצים על ⋮ בפינה העליונה.</li><li>בוחרים «הוספה למסך הבית» או «התקנת אפליקציה», ואז «התקנה».</li></ol>';
+  openSheet('<h3>הוספה למסך הבית</h3><p class="plan">אחרי זה בסבבא יופיע במסך הבית עם סמל משלו, ונפתח בלחיצה אחת.</p>'+body+'<div class="acts"><button class="btn pri" type="button" id="hOk">הבנתי</button></div>');
+  $('#hOk').addEventListener('click',close);
+ };
+ $('#instBtn').addEventListener('click',()=>{
+  if(deferred){const d=deferred;deferred=null;d.prompt();d.userChoice.then(c=>{if(c&&c.outcome==='accepted')row.hidden=true}).catch(()=>{});return}
+  help();
+ });
+})();
+}
+</script>
+</body>
+</html>
