@@ -13,7 +13,7 @@
 <meta name="claude:search" content="לוח תורנות משפחתי בעברית שבו בני המשפחה בוחרים ערב לבוא לסבא, מאחרי ערבית ועד לפני שחרית. לוח חודשי עם תאריך עברי ולועזי, ערבים פנויים ותפוסים, הרשמה בשם, תזכורות ביומן, באימייל ובוואטסאפ, וביטול. ליל שבת סגור להרשמה. עיצוב של דף מחברת: שורות, שוליים אדומים, פתק צהוב ושמות בכתב יד בעט כחול.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&family=Playpen+Sans+Hebrew:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&family=Playpen+Sans+Hebrew:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;
 --bg:#f7f2ea;--paper:#fffdf8;--ink:#2a1d17;--muted:#7a6a5f;
@@ -184,7 +184,7 @@ body{background:var(--bg);font-family:Alef,Arial,sans-serif;font-size:17px}
 .wrap{padding-inline:clamp(12px,3vw,40px)}
 header{background:none;color:var(--ink);padding-block:clamp(30px,4vw,48px) 6px}
 header::after{display:none}
-.logo{margin:0;display:flex;flex-direction:column;align-items:flex-start;width:auto;font-weight:400}
+.logo{margin:0;line-height:0;font-weight:400}.logo svg{display:block;width:min(100%,360px);height:auto;margin-inline-start:-6px}.logo text{font-family:"Playpen Sans Hebrew",cursive}
 .logo .lt{font:600 clamp(52px,9vw,78px)/1 "Playpen Sans Hebrew",cursive;color:var(--pen);letter-spacing:1px}
 .logo .ls{font:400 clamp(19px,2.6vw,24px)/1.3 "Playpen Sans Hebrew",cursive;color:var(--muted);transform:rotate(-2deg);margin-top:2px;margin-inline-start:.4em}
 .lede{color:var(--ink);font-size:16px;line-height:34px;margin-top:10px;max-width:40ch}
@@ -268,7 +268,16 @@ input:focus,textarea:focus{border-color:var(--pen);box-shadow:0 0 0 3px #1f3a7a2
 <header>
  <div class="wrap mast">
   <div>
-   <h1 class="logo" aria-label="בסבבא, עם סבא"><span class="lt">בסבבא</span><span class="ls">עם סבא</span></h1>
+   <h1 class="logo" aria-label="בסבבא עם סבא"><svg viewBox="8 14 372 172" aria-hidden="true" focusable="false"><defs>
+ <filter id="lgInk"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2"/></filter>
+ <filter id="lgTape"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="5" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0.93 0 0 0 0 0.86 0 0 0 0 0.65 0 0 0 0.25 0.8" result="t"/><feComposite in="t" in2="SourceAlpha" operator="in"/></filter>
+</defs>
+ <g transform="translate(272 62)" fill="none" stroke="#1f3a7a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#lgInk)"><path d="M0 40 L44 2 L88 40"/><path d="M8 34 V104 H80 V34"/><rect x="28" y="46" width="32" height="30" fill="#ffe27a"/><path d="M44 46V76M28 61H60"/><path d="M38 104 V86 h14 V104" stroke-width="3"/></g>
+ <path transform="translate(342 26)" d="M0 0 a14 14 0 1 0 14 18 a11 11 0 1 1 -14 -18z" fill="#ffe27a" stroke="#1f3a7a" stroke-width="3.5" stroke-linejoin="round"/>
+ <text x="140" y="118" text-anchor="middle" fill="#1f3a7a" font-size="80" font-weight="800" filter="url(#lgInk)">בסבבא</text>
+ <g transform="rotate(-3 140 152)"><path transform="translate(44 134) scale(.98 1)" d="M0 2 L6 0 L4 6 L8 12 L5 18 L8 24 L4 30 L6 36 L0 38 L196 40 L190 36 L194 30 L190 24 L193 18 L190 12 L194 6 L190 0 Z" fill="#eddba6"/><path transform="translate(44 134) scale(.98 1)" d="M0 2 L6 0 L4 6 L8 12 L5 18 L8 24 L4 30 L6 36 L0 38 L196 40 L190 36 L194 30 L190 24 L193 18 L190 12 L194 6 L190 0 Z" fill="#eddba6" filter="url(#lgTape)"/>
+ <text x="140" y="164" text-anchor="middle" fill="#b3372f" font-size="30" font-weight="700" letter-spacing="1">עם סבא</text></g>
+</svg></h1>
    <p class="lede">ערב ולילה אצל סבא, <b>מאחרי ערבית ועד לפני שחרית</b>: ארוחת ערב, לימוד או שיחה, ולינה (להביא מצעים).<br><span class="opt">אפשר להצטרף גם למנחה וערבית ולשחרית, לא חובה.</span></p>
    <div class="home" id="homeRow" hidden><button class="btn inst" id="instBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 8v7M9 12l3 3 3-3"/></svg>הוספה למסך הבית</button><span>כדי לפתוח את בסבבא בלחיצה אחת, כמו אפליקציה</span></div>
   </div>
