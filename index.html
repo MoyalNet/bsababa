@@ -173,7 +173,7 @@ footer{padding:28px 0 40px;text-align:center}
     <text x="250" y="160" text-anchor="middle" fill="#f7ecd9" transform="rotate(-4 250 150)" style="font:600 32px 'Playpen Sans Hebrew','Miriam Libre',cursive">עם סבא</text>
     <path d="M196 158c20 4 60 6 94-2" fill="none" stroke="#e2c27a" stroke-width="2" stroke-linecap="round" opacity=".8"/>
    </svg>
-   <p class="lede">כל ערב מישהו מהמשפחה אצל סבא: מנחה וערבית, ארוחת ערב, לימוד ושיחה, לינה, ושחרית בבוקר.</p>
+   <p class="lede">כל ערב אצל סבא: מנחה וערבית, ארוחת ערב, לימוד או שיחה, לינה, ושחרית בבוקר.</p>
   </div>
   <div class="slips" id="tonight"></div>
  </div>
@@ -211,7 +211,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
 const WD=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
 const MONTHS=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
-const PLAN='מנחה וערבית, ארוחת ערב, לימוד ושיחה, לינה, ושחרית בבוקר.';
+const PLAN='מנחה וערבית, ארוחת ערב, לימוד או שיחה, לינה, ושחרית בבוקר.';
 const mk=o=>{try{return new Intl.DateTimeFormat('he-u-ca-hebrew',o)}catch(e){return null}};
 const fD=mk({day:'numeric'}),fM=mk({month:'long'}),fY=mk({year:'numeric'});
 const part=(f,d)=>{try{return f?f.format(d):''}catch(e){return ''}};
