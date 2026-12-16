@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>בסבבא</title>
+<meta name="theme-color" content="#6b1f26">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="בסבבא">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="claude:search" content="לוח תורנות משפחתי בעברית שבו בני המשפחה בוחרים ערב לבוא לסבא, מתפילת מנחה וערבית ועד תפילת שחרית. לוח חודשי עם תאריך עברי ולועזי, ערבים פנויים ותפוסים, הרשמה בשם, תזכורות ביומן, באימייל ובוואטסאפ, וביטול. ליל שבת סגור להרשמה. עיצוב בהשראת חדר ספרים: כריכת בד בורדו, הטבעת זהב וכתב יד.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -134,6 +140,13 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .alist .nm{flex:1 1 9em;font-size:17px}
 .alist .nm small{display:block;color:var(--muted);font-size:13px}
 .alist .btn{min-height:40px;padding:6px 12px;font-size:14px}
+.home{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.btn.inst{flex:none;background:transparent;color:var(--foil);box-shadow:inset 0 0 0 1.5px var(--foil);min-height:44px;padding:8px 16px;font-size:16px}
+.btn.inst:hover{background:#ffffff14}
+.btn.inst svg{width:18px;height:18px;flex:none}
+.home span{color:#f1e2cbcc;font-size:14px;max-width:24ch;line-height:1.4}
+.steps{margin:10px 0 0;padding-inline-start:22px;line-height:1.7}
+.steps li{margin-bottom:6px}
 [hidden]{display:none!important}
 .admbar{background:#2a1d17;color:#f7ecd9;font-size:14px;padding:8px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
 .admbar button{background:transparent;border:1px solid #f7ecd966;color:inherit;border-radius:6px;padding:4px 12px;min-height:36px}
@@ -174,6 +187,7 @@ footer{padding:28px 0 40px;text-align:center}
     <path d="M196 158c20 4 60 6 94-2" fill="none" stroke="#e2c27a" stroke-width="2" stroke-linecap="round" opacity=".8"/>
    </svg>
    <p class="lede">כל ערב אצל סבא: מנחה וערבית, ארוחת ערב, לימוד או שיחה, לינה (להביא מצעים), ושחרית בבוקר.</p>
+   <div class="home" id="homeRow" hidden><button class="btn inst" id="instBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 8v7M9 12l3 3 3-3"/></svg>הוספה למסך הבית</button><span>כדי לפתוח את בסבבא בלחיצה אחת, כמו אפליקציה</span></div>
   </div>
   <div class="slips" id="tonight"></div>
  </div>
@@ -470,6 +484,32 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load(true)
 setInterval(()=>{if(!document.hidden&&!$('#ov').classList.contains('on'))load(true)},45000);
 render();load();
 }
+
+/* הוספה למסך הבית */
+(function(){
+ if(!remote)return;
+ const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+ const row=$('#homeRow');if(!row||standalone())return;
+ let deferred=null;
+ row.hidden=false;
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
+ addEventListener('appinstalled',()=>{row.hidden=true;deferred=null;toast('בסבבא נוסף למסך הבית')});
+ const ua=navigator.userAgent;
+ const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const inApp=/FBAN|FBAV|Instagram|Line\/|WhatsApp|Telegram|wv\)/.test(ua);
+ const help=()=>{
+  let body;
+  if(ios)body='<ol class="steps"><li>פותחים את הקישור בספארי.</li><li>לוחצים על כפתור השיתוף (ריבוע עם חץ למעלה) בתחתית המסך.</li><li>גוללים ובוחרים «הוסף למסך הבית», ואז «הוסף».</li></ol>';
+  else body='<ol class="steps">'+(inApp?'<li>אם הדף נפתח בתוך וואטסאפ, לוחצים על ⋮ למעלה ובוחרים «פתיחה ב־Chrome».</li>':'')+'<li>בכרום, לוחצים על ⋮ בפינה העליונה.</li><li>בוחרים «הוספה למסך הבית» או «התקנת אפליקציה», ואז «התקנה».</li></ol>';
+  openSheet('<h3>הוספה למסך הבית</h3><p class="plan">אחרי זה בסבבא יופיע במסך הבית עם סמל משלו, ונפתח בלחיצה אחת.</p>'+body+'<div class="acts"><button class="btn pri" type="button" id="hOk">הבנתי</button></div>');
+  $('#hOk').addEventListener('click',close);
+ };
+ $('#instBtn').addEventListener('click',()=>{
+  if(deferred){const d=deferred;deferred=null;d.prompt();d.userChoice.then(c=>{if(c&&c.outcome==='accepted')row.hidden=true}).catch(()=>{});return}
+  help();
+ });
+})();
 </script>
 </body>
 </html>
