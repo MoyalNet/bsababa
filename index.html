@@ -483,7 +483,6 @@ $('#now').addEventListener('click',()=>{view=new Date(today.getFullYear(),today.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load(true)});
 setInterval(()=>{if(!document.hidden&&!$('#ov').classList.contains('on'))load(true)},45000);
 render();load();
-}
 
 /* הוספה למסך הבית */
 (function(){
@@ -510,6 +509,7 @@ render();load();
   help();
  });
 })();
+}
 </script>
 </body>
 </html>
