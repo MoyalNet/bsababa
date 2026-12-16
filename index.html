@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>בסבבא</title>
-<meta name="theme-color" content="#6b1f26">
+<meta name="theme-color" content="#fbf8ef">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="בסבבא">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="claude:search" content="לוח תורנות משפחתי בעברית שבו בני המשפחה בוחרים ערב לבוא לסבא, מתפילת מנחה וערבית ועד תפילת שחרית. לוח חודשי עם תאריך עברי ולועזי, ערבים פנויים ותפוסים, הרשמה בשם, תזכורות ביומן, באימייל ובוואטסאפ, וביטול. ליל שבת סגור להרשמה. עיצוב בהשראת חדר ספרים: כריכת בד בורדו, הטבעת זהב וכתב יד.">
+<meta name="claude:search" content="לוח תורנות משפחתי בעברית שבו בני המשפחה בוחרים ערב לבוא לסבא, מתפילת מנחה וערבית ועד תפילת שחרית. לוח חודשי עם תאריך עברי ולועזי, ערבים פנויים ותפוסים, הרשמה בשם, תזכורות ביומן, באימייל ובוואטסאפ, וביטול. ליל שבת סגור להרשמה. עיצוב של דף מחברת: שורות, שוליים אדומים, פתק צהוב ושמות בכתב יד בעט כחול.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Miriam+Libre:wght@400;700&family=Playpen+Sans+Hebrew:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&family=Playpen+Sans+Hebrew:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;
 --bg:#f7f2ea;--paper:#fffdf8;--ink:#2a1d17;--muted:#7a6a5f;
@@ -167,25 +167,107 @@ footer{padding:28px 0 40px;text-align:center}
  .today .n b{margin:-4px -3px -3px 0;min-width:26px;height:26px;font-size:15px}
 }
 @media(prefers-reduced-motion:no-preference){.sheet{animation:up .2s ease-out}@keyframes up{from{transform:translateY(24px);opacity:0}}}
+
+/* ===== מחברת ===== */
+:root,:root[data-theme]{color-scheme:light;
+--bg:#d9d2c3;--paper:#fbf8ef;--cell:#fffdf6;--ink:#2b2723;--muted:#6f6a62;--rule:#c9d6e8;--grid:#1f3a7a3d;
+--pen:#1f3a7a;--red:#b3372f;--margin:#e48b8b;--tint:#e8eef9;--mine:#fff1a6;--accent:#1f3a7a;--focus:#1f3a7a;--gold:#1f3a7a}
+body{background:var(--bg);font-family:Alef,Arial,sans-serif;font-size:17px}
+.hand{font-family:"Playpen Sans Hebrew",Alef,cursive}
+.page{max-width:1000px;margin:0 auto;min-height:100vh;position:relative;background-color:var(--paper);
+ background-image:linear-gradient(transparent 0 33px,var(--rule) 33px 34px);background-size:100% 34px;
+ padding-inline-start:clamp(42px,7vw,76px);box-shadow:0 0 0 1px #0000000f,0 20px 50px -30px #0006}
+.page::before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:clamp(30px,5.2vw,58px);width:2px;background:var(--margin);opacity:.75;pointer-events:none}
+.page::after{content:"";position:absolute;top:0;bottom:0;inset-inline-start:clamp(7px,1.6vw,16px);width:15px;pointer-events:none;
+ background:radial-gradient(circle at 50% 50%,var(--bg) 0 6.5px,#0000 7.5px) 0 70px/15px 150px repeat-y}
+.tape{position:absolute;top:-7px;left:50%;width:128px;height:30px;transform:translateX(-50%) rotate(-3deg);background:#efe2b8c9;box-shadow:0 1px 2px #0002;z-index:1}
+.wrap{padding-inline:clamp(12px,3vw,40px)}
+header{background:none;color:var(--ink);padding-block:clamp(30px,4vw,48px) 6px}
+header::after{display:none}
+.logo{margin:0;display:flex;flex-direction:column;align-items:flex-start;width:auto;font-weight:400}
+.logo .lt{font:600 clamp(52px,9vw,78px)/1 "Playpen Sans Hebrew",cursive;color:var(--pen);letter-spacing:1px}
+.logo .ls{font:400 clamp(19px,2.6vw,24px)/1.3 "Playpen Sans Hebrew",cursive;color:var(--muted);transform:rotate(-2deg);margin-top:2px;margin-inline-start:.4em}
+.lede{color:var(--ink);font-size:16px;line-height:34px;margin-top:10px;max-width:40ch}
+.home{margin-top:10px}
+.btn.inst{background:#ffe98a;color:#3b3220;box-shadow:0 2px 0 #0000000f,0 7px 12px -7px #0006;border-radius:0;transform:rotate(1.3deg);font-family:Alef;font-weight:700}
+.btn.inst:hover{background:#ffe070}
+.home span{color:var(--muted)}
+.slips{gap:4px;align-self:end}
+.slip{background:none;box-shadow:none;border-radius:0;padding:6px 4px;border-bottom:1.5px dotted #a9a39a}
+.slip::before{display:none}
+.slip small,.slip .who{padding-inline-start:0}
+.slip small{font-size:14px;color:var(--muted)}
+.slip .who{font-family:"Playpen Sans Hebrew",Alef,cursive;font-size:22px;color:var(--muted)}
+.slip .who.hand{color:var(--pen);font-weight:500;font-size:26px;display:inline-block;position:relative;padding:0 6px}
+.slip:first-child .who.hand::after{content:"";position:absolute;inset:-5px -10px -3px;border:2px solid var(--pen);border-radius:50% 45% 55% 40%;transform:rotate(-4deg);opacity:.7}
+.btn{border-radius:4px;font-family:Alef}
+.btn.pri{background:var(--pen);color:#fff}
+.btn.pri:hover{background:#182e61}
+.btn.sec{box-shadow:inset 0 0 0 1.5px #1f3a7a55}
+.btn.sec:hover{box-shadow:inset 0 0 0 1.5px var(--pen)}
+main{padding-block:clamp(18px,3vw,34px)}
+.bar{border-bottom:2px solid var(--pen)}
+.mon h2{font:600 clamp(30px,5vw,42px)/1.1 "Playpen Sans Hebrew",cursive;color:var(--ink)}
+.mon p{color:var(--muted);font-size:17px}
+.nav button{background:var(--cell);box-shadow:inset 0 0 0 1.5px #1f3a7a55;border-radius:4px}
+.nav button:hover{box-shadow:inset 0 0 0 1.5px var(--pen)}
+.stat{color:var(--muted)}
+.wd{color:var(--pen);background:var(--paper)}
+.cal{border-top:1.5px solid var(--grid);border-inline-start:1.5px solid var(--grid);background:var(--cell);box-shadow:0 1px 0 #0000000a}
+.c{background:var(--cell);border-bottom:1.5px solid var(--grid);border-inline-end:1.5px solid var(--grid)}
+.c.pad{background:transparent}
+button.c:hover{background:#f1f5fc}
+.n b{font-weight:700;color:var(--ink)}
+.n span{color:var(--pen);font-weight:400}
+.free .w{color:var(--muted)}
+.free .w::before{color:var(--pen)}
+.bk,.mine{background:var(--cell)}
+.bk::after,.mine::after{display:none}
+.bk .w,.mine .w{font-family:"Playpen Sans Hebrew",Alef,cursive;font-weight:500;color:var(--pen);font-size:17px}
+.mine .w{background:linear-gradient(transparent 35%,#ffe98acc 35% 88%,transparent 88%);align-self:flex-start;padding:0 3px}
+.sh{background:var(--cell)}
+.sh:not(.fri){background:repeating-linear-gradient(135deg,var(--cell) 0 7px,#f0ece2 7px 8px)}
+.fri{background:linear-gradient(to top left,var(--cell) calc(50% - 1px),#b3372f55 calc(50% - 1px) calc(50% + .5px),var(--cell) calc(50% + .5px))}
+.fri .w{font-family:"Playpen Sans Hebrew",Alef,cursive;color:var(--red);font-size:14px}
+.past{opacity:.45}
+.today .n b{background:none;color:var(--red);position:relative;border-radius:0;min-width:0;height:auto;display:inline;margin:0;font-size:19px}
+.today .n b::after{content:"";position:absolute;inset:-6px -8px;border:2px solid var(--red);border-radius:48% 52% 45% 55%;transform:rotate(-6deg);opacity:.8}
+.key{color:var(--muted)}
+.key i{border-color:var(--grid)}
+.reminder{color:var(--muted)}
+.sheet{background:var(--paper);background-image:linear-gradient(transparent 0 33px,#c9d6e866 33px 34px);background-size:100% 34px;border-top:0;border-radius:4px 4px 0 0;position:relative;overflow:auto}
+@media(min-width:640px){.sheet{border-radius:4px}}
+.sheet h3{font:600 28px/1.2 "Playpen Sans Hebrew",cursive;color:var(--pen)}
+.sheet .heb{color:var(--muted);font-weight:400}
+input,textarea{background:var(--cell);border-color:#1f3a7a40;border-radius:4px}
+input:focus,textarea:focus{border-color:var(--pen);box-shadow:0 0 0 3px #1f3a7a26}
+.bigname,.thanks{font-family:"Playpen Sans Hebrew",cursive;color:var(--pen)}
+.remind{background:var(--cell);border-color:#1f3a7a33;border-radius:4px}
+.det a{color:var(--pen)}
+.adm{border-top:2px solid var(--pen)}
+.adm h3{font-family:"Playpen Sans Hebrew",cursive}
+.alist li{border-bottom:1px dotted #a9a39a}
+.alist .dt small{color:var(--pen)}
+.toast{background:var(--pen);color:#fff;border-radius:4px}
+@media(max-width:760px){.slips{margin-top:6px}}
+@media(max-width:560px){
+ .page{padding-inline-start:34px}
+ .page::before{inset-inline-start:25px}
+ .page::after{inset-inline-start:5px;width:13px;background-size:13px 150px}
+ .wrap{padding-inline:8px 10px}
+ .bk .w,.mine .w{font-size:14px}
+ .fri .w{font-size:12px}
+ .today .n b{font-size:17px}
+ .today .n b::after{inset:-5px -6px}
+}
 </style>
 </head>
 <body>
+<div class="page"><i class="tape" aria-hidden="true"></i>
 <header>
  <div class="wrap mast">
   <div>
-   <svg class="logo" viewBox="0 0 380 170" role="img" aria-labelledby="lt">
-    <title id="lt">בסבבא, עם סבא</title>
-    <g fill="none" stroke="#e2c27a">
-     <path d="M8 14H372M8 20H372" stroke-width="1.6"/>
-     <path d="M8 118H372M8 124H372" stroke-width="1.6"/>
-    </g>
-    <g fill="#e2c27a">
-     <path d="M190 6l5 5-5 5-5-5z"/><path d="M190 110l5 5-5 5-5-5z"/>
-    </g>
-    <text x="190" y="98" text-anchor="middle" fill="#e2c27a" style="font:700 84px 'Miriam Libre',Arial,sans-serif;letter-spacing:2px">בסבבא</text>
-    <text x="250" y="160" text-anchor="middle" fill="#f7ecd9" transform="rotate(-4 250 150)" style="font:600 32px 'Playpen Sans Hebrew','Miriam Libre',cursive">עם סבא</text>
-    <path d="M196 158c20 4 60 6 94-2" fill="none" stroke="#e2c27a" stroke-width="2" stroke-linecap="round" opacity=".8"/>
-   </svg>
+   <h1 class="logo" aria-label="בסבבא, עם סבא"><span class="lt">בסבבא</span><span class="ls">עם סבא</span></h1>
    <p class="lede">כל ערב אצל סבא: מנחה וערבית, ארוחת ערב, לימוד או שיחה, לינה (להביא מצעים), ושחרית בבוקר.</p>
    <div class="home" id="homeRow" hidden><button class="btn inst" id="instBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 8v7M9 12l3 3 3-3"/></svg>הוספה למסך הבית</button><span>כדי לפתוח את בסבבא בלחיצה אחת, כמו אפליקציה</span></div>
   </div>
@@ -206,13 +288,14 @@ footer{padding:28px 0 40px;text-align:center}
  <p class="stat" id="stat"></p>
  <div class="grid" id="wd"></div>
  <div class="grid cal" id="cal"><div class="msg">טוען את הלוח…</div></div>
- <div class="key"><span><i style="background:var(--paper)"></i>פנוי, לחצו כדי להירשם</span><span><i style="background:var(--tint)"></i>תפוס</span><span><i style="background:var(--mine)"></i>הערבים שלי</span><span><i style="background:repeating-linear-gradient(135deg,var(--paper) 0 4px,var(--bg) 4px 5px)"></i>ליל שבת</span></div>
+ <div class="key"><span><i style="background:var(--cell)"></i>פנוי, לחצו כדי להירשם</span><span><i style="background:var(--tint)"></i>תפוס</span><span><i style="background:var(--mine)"></i>הערבים שלי</span><span><i style="background:linear-gradient(to top left,var(--cell) calc(50% - 1px),#b3372f calc(50% - 1px) calc(50% + 1px),var(--cell) calc(50% + 1px))"></i>ליל שבת</span></div>
 
  <section class="adm" id="adm" hidden><h3>כל ההרשמות החודש</h3><p class="sub" id="admSub"></p><ul class="alist" id="alist"></ul></section>
 
  <p class="reminder">אחרי ההרשמה אפשר לשמור את הערב ביומן של הטלפון, עם התראה יום לפני ועוד אחת בצהריים של אותו יום. מי שרושם אימייל מקבל גם תזכורת במייל, ויש כפתור ששולח תזכורת בוואטסאפ.</p>
 </main>
 <footer><button class="lnk" id="admBtn">ניהול</button></footer>
+</div>
 <div class="ov" id="ov"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
@@ -309,7 +392,7 @@ function render(){
  for(let d=1;d<=days;d++){
   const dt=new Date(y,m,d),k=key(dt),b=book[k],fri=dt.getDay()===5,past=k<todayK,soon=!past&&k<startK;
   let cls='c',word='',click=true,aria='';
-  if(fri){cls+=' sh';word='ליל שבת';click=false;aria='ליל שבת'}
+  if(fri){cls+=' sh fri';word='ליל שבת';click=false;aria='ליל שבת'}
   else if(b&&b.blocked){cls+=' sh';word=b.name||'סגור';click=!!adminCode;aria='סגור'}
   else if(b){cls+=my[k]?' mine':' bk';word=b.name;if(!past)taken++;aria='תפוס, '+b.name}
   else if(past){click=!!adminCode;aria='עבר'}
