@@ -1,0 +1,62 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Alef:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--night:#141a2e;--night2:#1c2440;--lamp:#ffc463;--lamp2:#ff9e3d;--txt:#ece3d0;--mut:#9aa0b8}
+body{background:var(--night);font-family:Alef,sans-serif;color:var(--txt)}
+.wrap{max-width:430px;margin:0 auto;padding:26px 18px 40px;background:radial-gradient(120% 60% at 50% 0,#26305a 0,transparent 70%)}
+.house{display:flex;justify-content:center}
+.win{width:92px;height:104px;border:5px solid #2c3658;border-radius:46px 46px 6px 6px;background:radial-gradient(circle at 50% 60%,#ffe3a1 0,var(--lamp) 35%,var(--lamp2) 75%);box-shadow:0 0 60px 10px #ffb34d55,inset 0 0 0 2px #0002;position:relative}
+.win:before,.win:after{content:"";position:absolute;background:#2c3658}
+.win:before{width:5px;top:0;bottom:0;left:50%;transform:translateX(-50%)}
+.win:after{height:5px;left:0;right:0;top:52%}
+.sill{width:120px;height:8px;background:#2c3658;border-radius:2px;margin:0 auto}
+h1{font-family:'Suez One',serif;font-weight:400;font-size:58px;text-align:center;line-height:1.1;margin-top:16px;color:#fff3d9}
+.sub{text-align:center;color:var(--lamp);font-size:18px;font-weight:700;margin-top:-2px}
+.lede{text-align:center;color:var(--mut);font-size:15.5px;line-height:1.55;margin-top:12px}
+.inst{display:flex;justify-content:center;margin-top:14px}
+.inst button{background:transparent;border:1.5px solid var(--lamp);color:var(--lamp);border-radius:999px;padding:9px 18px;font:700 15px Alef;display:flex;gap:8px;align-items:center}
+.inst svg{width:17px;height:17px}
+.now{margin-top:24px;background:linear-gradient(160deg,#2a2f4a,#20263f);border-radius:18px;padding:16px 18px;box-shadow:inset 0 0 0 1px #ffffff10}
+.now small{color:var(--mut);font-size:13.5px}
+.now .who{font-family:'Suez One';font-size:34px;color:var(--lamp);line-height:1.15;text-shadow:0 0 24px #ffb34d66}
+.now .next{margin-top:10px;padding-top:10px;border-top:1px solid #ffffff14;display:flex;justify-content:space-between;font-size:15px}
+.now .next b{color:#fff3d9}
+h2{font-family:'Suez One';font-weight:400;font-size:24px;margin-top:28px;display:flex;justify-content:space-between;align-items:baseline}
+h2 small{font-family:Alef;font-size:13.5px;color:var(--mut)}
+.wk{font-size:12.5px;color:var(--mut);margin:16px 2px 6px;letter-spacing:.5px}
+.n{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;background:var(--night2);margin-bottom:6px}
+.sq{width:26px;height:30px;border-radius:13px 13px 3px 3px;border:2px solid #3a4570;flex:none;position:relative}
+.on .sq{background:radial-gradient(circle at 50% 60%,#ffe3a1,var(--lamp) 45%,var(--lamp2));border-color:#3a4570;box-shadow:0 0 16px #ffb34d88}
+.t{flex:1;line-height:1.25}
+.t b{font-size:16px}
+.t small{display:block;color:var(--mut);font-size:13px}
+.r{font-weight:700;font-size:15px}
+.on .r{color:var(--lamp)}
+.go{background:var(--lamp);color:#241a08;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700}
+.shab{opacity:.55}
+.shab .sq{border-style:dashed}
+.soon .r{color:var(--mut);font-weight:400;font-size:13.5px}
+</style></head><body><div class="wrap">
+<div class="house"><div><div class="win"></div><div class="sill"></div></div></div>
+<h1>בסבבא</h1><div class="sub">עם סבא</div>
+<p class="lede">כל ערב אצל סבא: מנחה וערבית, ארוחת ערב, לימוד או שיחה, לינה (להביא מצעים), ושחרית בבוקר.</p>
+<div class="inst"><button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 8v7M9 12l3 3 3-3"/></svg>הוספה למסך הבית</button></div>
+<div class="now"><small>הלילה, ו׳ בטבת, האור דולק אצל סבא</small><div class="who">טוהר</div><div class="next"><span>מחר בערב</span><b>הראל</b></div></div>
+<h2>הערבים הקרובים <small>כסלו–טבת תשפ״ז</small></h2>
+<div id="l"></div></div>
+<script>const G=['','א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ז׳','ח׳','ט׳','י׳','י״א','י״ב','י״ג','י״ד','ט״ו','ט״ז','י״ז','י״ח','י״ט','כ׳','כ״א','כ״ב','כ״ג','כ״ד','כ״ה','כ״ו','כ״ז','כ״ח','כ״ט','ל׳'];
+const DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const DL=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+const TAKEN={16:'טוהר',17:'הראל'};
+const TODAY=16, OPEN=20;
+function night(d){const w=new Date(2026,11,d).getDay();const hd=d<=10?G[20+d]:G[d-10];const hm=d<=10?'כסלו':'טבת';
+ return {d,w,day:DAYS[w],dl:DL[w],hd,hm,name:TAKEN[d]||'',fri:w===5,past:d<TODAY,closed:!TAKEN[d]&&d>=TODAY&&d<OPEN}}
+const NIGHTS=[];for(let d=1;d<=31;d++)NIGHTS.push(night(d));
+
+let h='';NIGHTS.filter(n=>n.d>=TODAY).forEach(n=>{if(n.w===0||n.d===TODAY)h+='<div class="wk">'+(n.d===TODAY?'השבוע':'שבוע של '+n.d+'.12')+'</div>';
+ let cls='n'+(n.name?' on':'')+(n.fri?' shab':'')+(n.closed?' soon':'');
+ let r=n.name?'<span class="r">'+n.name+'</span>':n.fri?'<span class="r">אין תורנות</span>':n.closed?'<span class="r">נפתח ב־20.12</span>':'<span class="go">אני בא/ה</span>';
+ h+='<div class="'+cls+'"><span class="sq"></span><span class="t"><b>'+(n.fri?'ליל שבת':'יום '+n.day)+'</b><small>'+n.d+'.12 · '+n.hd+' '+n.hm+'</small></span>'+r+'</div>'});
+document.getElementById('l').innerHTML=h;
+</script></body></html>

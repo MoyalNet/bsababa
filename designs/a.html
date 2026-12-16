@@ -1,0 +1,65 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Solitreo&family=Alef:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--paper:#fbf8ef;--rule:#c9d6e8;--margin:#e48b8b;--ink:#1f3a7a;--pencil:#6f6a62;--txt:#2b2723}
+body{background:#d9d2c3;font-family:Alef,sans-serif;color:var(--txt)}
+.page{max-width:430px;margin:0 auto;min-height:100vh;background:var(--paper);position:relative;padding:22px 18px 40px 16px;
+ background-image:linear-gradient(transparent 0 33px,var(--rule) 33px 34px);background-size:100% 34px;background-position:0 12px;
+ box-shadow:0 0 0 1px #0001}
+.page:before{content:"";position:absolute;top:0;bottom:0;right:46px;width:2px;background:var(--margin);opacity:.7}
+.holes{position:absolute;top:70px;right:12px;display:grid;gap:110px}
+.holes i{width:14px;height:14px;border-radius:50%;background:#d9d2c3;box-shadow:inset 0 1px 2px #0003}
+.tape{position:absolute;top:-6px;left:50%;width:120px;height:30px;transform:translateX(-50%) rotate(-3deg);background:#efe2b8cc;box-shadow:0 1px 2px #0002}
+header{padding-right:44px;padding-top:14px}
+h1{font-family:Solitreo,cursive;font-weight:400;font-size:64px;line-height:1;color:var(--ink);letter-spacing:1px}
+.sub{font-family:Solitreo;font-size:24px;color:var(--pencil);margin-top:-2px;transform:rotate(-2deg);display:inline-block}
+.lede{font-size:15.5px;line-height:34px;margin-top:10px}
+.sticky{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:#ffe98a;border:0;padding:10px 14px;font:700 15px Alef;color:#3b3220;transform:rotate(1.5deg);box-shadow:0 2px 0 #0001,0 6px 12px -6px #0004}
+.sticky svg{width:18px;height:18px}
+.tonight{margin:22px 44px 0 0;font-family:Solitreo;font-size:26px;line-height:34px;color:var(--txt)}
+.tonight b{font-weight:400;color:var(--ink);position:relative;padding:0 6px}
+.tonight b:after{content:"";position:absolute;inset:-4px -8px;border:2px solid var(--ink);border-radius:50% 45% 55% 40%;transform:rotate(-4deg);opacity:.75}
+.tonight small{display:block;font-family:Alef;font-size:14px;color:var(--pencil);line-height:34px}
+h2{margin:30px 44px 0 0;font-family:Solitreo;font-weight:400;font-size:30px;line-height:34px;color:var(--txt)}
+h2 small{font-family:Alef;font-size:14px;color:var(--pencil);margin-right:8px}
+.week{margin-top:34px}
+.row{display:flex;align-items:center;height:34px;position:relative}
+.date{width:46px;flex:none;text-align:center;font-size:12px;line-height:1.05;color:var(--pencil)}
+.date b{display:block;font-size:15px;color:var(--txt)}
+.what{flex:1;padding-right:12px;display:flex;align-items:baseline;gap:8px}
+.what .day{font-size:13px;color:var(--pencil);width:44px;flex:none}
+.name{font-family:Solitreo;font-size:25px;color:var(--ink);line-height:1}
+.blank{flex:1;border-bottom:1.5px dotted #a9a39a;height:20px;position:relative;margin-left:4px}
+.blank span{position:absolute;left:0;bottom:3px;font-size:13px;color:#3d6bc4;font-weight:700}
+.fri .what{color:#b3372f;font-family:Solitreo;font-size:20px}
+.fri .what:after{content:"";position:absolute;right:58px;left:10px;top:17px;height:1.5px;background:#b3372f66;transform:rotate(-.6deg)}
+.dim{opacity:.45}
+.today .date b{color:#b3372f}
+</style></head><body><div class="page"><div class="tape"></div><div class="holes"><i></i><i></i><i></i><i></i><i></i></div>
+<header><h1>בסבבא</h1><div class="sub">עם סבא</div>
+<p class="lede">כל ערב אצל סבא: מנחה וערבית, ארוחת ערב, לימוד או שיחה, לינה (להביא מצעים), ושחרית בבוקר.</p>
+<button class="sticky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 8v7M9 12l3 3 3-3"/></svg>הוספה למסך הבית</button>
+</header>
+<div class="tonight"><small>הלילה, ו׳ בטבת</small>אצל סבא: <b>טוהר</b><small>מחר בערב: הראל</small></div>
+<h2>דצמבר <small>כסלו–טבת תשפ״ז</small></h2>
+<div id="list"></div></div>
+<script>const G=['','א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ז׳','ח׳','ט׳','י׳','י״א','י״ב','י״ג','י״ד','ט״ו','ט״ז','י״ז','י״ח','י״ט','כ׳','כ״א','כ״ב','כ״ג','כ״ד','כ״ה','כ״ו','כ״ז','כ״ח','כ״ט','ל׳'];
+const DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const DL=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+const TAKEN={16:'טוהר',17:'הראל'};
+const TODAY=16, OPEN=20;
+function night(d){const w=new Date(2026,11,d).getDay();const hd=d<=10?G[20+d]:G[d-10];const hm=d<=10?'כסלו':'טבת';
+ return {d,w,day:DAYS[w],dl:DL[w],hd,hm,name:TAKEN[d]||'',fri:w===5,past:d<TODAY,closed:!TAKEN[d]&&d>=TODAY&&d<OPEN}}
+const NIGHTS=[];for(let d=1;d<=31;d++)NIGHTS.push(night(d));
+
+const L=document.getElementById('list');let html='',wk=-1;
+NIGHTS.filter(n=>n.d>=TODAY).forEach(n=>{const w=Math.floor((n.d+1)/7);if(n.w===0&&html)html+='</div>';if(n.w===0||!html)html+='<div class="week">';
+ const cls=['row',n.fri?'fri':'',n.d===TODAY?'today':''].join(' ');
+ let what;if(n.fri)what='<span class="day">שישי</span>ליל שבת';
+ else if(n.name)what='<span class="day">'+n.day+'</span><span class="name">'+n.name+'</span>';
+ else if(n.closed)what='<span class="day">'+n.day+'</span><span class="blank dim"></span>';
+ else what='<span class="day">'+n.day+'</span><span class="blank"><span>לרשום את השם שלי</span></span>';
+ html+='<div class="'+cls+'"><div class="date"><b>'+n.d+'.12</b>'+n.hd+'</div><div class="what">'+what+'</div></div>'});
+L.innerHTML=html+'</div>';
+</script></body></html>
