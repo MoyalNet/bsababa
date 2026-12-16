@@ -4,7 +4,7 @@
 
 - הקישור למשפחה: https://moyalnet.github.io/bsababa/
 - כל הטקסטים בעברית ומימין לשמאל.
-- ההרשמה נפתחת ב־2026-12-20 (`START_DATE` ב־`apps-script/Code.gs`).
+- ההרשמה נפתחת ב־2026-12-19 (מוצאי שבת) (`START_DATE` ב־`apps-script/Code.gs`).
 
 ## המבנה
 

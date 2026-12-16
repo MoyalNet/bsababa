@@ -9,7 +9,7 @@
 // בלי המאפיין, מסך הניהול סגור.
 const ADMIN_CODE = PropertiesService.getScriptProperties().getProperty('ADMIN_CODE') || '';
 // מאיזה יום אפשר להירשם (שנה-חודש-יום). ערבים לפני היום הזה מוצגים כלא פתוחים.
-const START_DATE = '2026-12-20';
+const START_DATE = '2026-12-19';
 const SHEET_NAME = 'הרשמות';
 const TZ = 'Asia/Jerusalem';
 const HEAD = ['תאריך', 'תאריך עברי', 'שם', 'טלפון', 'אימייל', 'הערה', 'וואטסאפ', 'נרשם ב', 'קוד', 'תזכורות'];
