@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="בסבבא">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="claude:search" content="לוח תורנות משפחתי בעברית שבו בני המשפחה בוחרים ערב לבוא לסבא, מאחרי ערבית ועד לפני שחרית. לוח חודשי עם תאריך עברי ולועזי, ערבים פנויים ותפוסים, הרשמה בשם, תזכורות ביומן, באימייל ובוואטסאפ, וביטול. ליל שבת סגור להרשמה. עיצוב של דף מחברת: שורות, שוליים אדומים, פתק צהוב ושמות בכתב יד בעט כחול.">
+<meta name="claude:search" content="לוח תורנות משפחתי בעברית שבו בני המשפחה בוחרים ערב לבוא לסבא, מיד אחרי תפילת ערבית ועד תפילת שחרית. לוח חודשי עם תאריך עברי ולועזי, ערבים פנויים ותפוסים, הרשמה בשם, תזכורות ביומן, באימייל ובוואטסאפ, וביטול. ליל שבת סגור להרשמה. עיצוב של דף מחברת: שורות, שוליים אדומים, פתק צהוב ושמות בכתב יד בעט כחול.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&family=Playpen+Sans+Hebrew:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -278,7 +278,7 @@ input:focus,textarea:focus{border-color:var(--pen);box-shadow:0 0 0 3px #1f3a7a2
  <g transform="rotate(-3 140 152)"><path transform="translate(44 134) scale(.98 1)" d="M0 2 L6 0 L4 6 L8 12 L5 18 L8 24 L4 30 L6 36 L0 38 L196 40 L190 36 L194 30 L190 24 L193 18 L190 12 L194 6 L190 0 Z" fill="#eddba6"/><path transform="translate(44 134) scale(.98 1)" d="M0 2 L6 0 L4 6 L8 12 L5 18 L8 24 L4 30 L6 36 L0 38 L196 40 L190 36 L194 30 L190 24 L193 18 L190 12 L194 6 L190 0 Z" fill="#eddba6" filter="url(#lgTape)"/>
  <text x="140" y="164" text-anchor="middle" fill="#b3372f" font-size="30" font-weight="700" letter-spacing="1">עם סבא</text></g>
 </svg></h1>
-   <p class="lede">ערב ולילה אצל סבא, <b>מאחרי ערבית ועד לפני שחרית</b>: ארוחת ערב, לימוד או שיחה, ולינה (להביא מצעים).<br><span class="opt">אפשר להצטרף גם למנחה וערבית ולשחרית, לא חובה.</span></p>
+   <p class="lede">ערב ולילה אצל סבא, <b>מיד אחרי תפילת ערבית ועד תפילת שחרית</b>: ארוחת ערב, לימוד או שיחה, ולינה (להביא מצעים).<br><span class="opt">אפשר להצטרף גם למנחה וערבית ולשחרית, לא חובה.</span></p>
    <div class="home" id="homeRow" hidden><button class="btn inst" id="instBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 8v7M9 12l3 3 3-3"/></svg>הוספה למסך הבית</button><span>כדי לפתוח את בסבבא בלחיצה אחת, כמו אפליקציה</span></div>
   </div>
   <div class="slips" id="tonight"></div>
@@ -318,7 +318,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
 const WD=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
 const MONTHS=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
-const PLAN='מאחרי ערבית ועד לפני שחרית: ארוחת ערב, לימוד או שיחה, ולינה (להביא מצעים). אפשר להצטרף גם למנחה וערבית ולשחרית, לא חובה.';
+const PLAN='מיד אחרי תפילת ערבית ועד תפילת שחרית: ארוחת ערב, לימוד או שיחה, ולינה (להביא מצעים). אפשר להצטרף גם למנחה וערבית ולשחרית, לא חובה.';
 const mk=o=>{try{return new Intl.DateTimeFormat('he-u-ca-hebrew',o)}catch(e){return null}};
 const fD=mk({day:'numeric'}),fM=mk({month:'long'}),fY=mk({year:'numeric'});
 const part=(f,d)=>{try{return f?f.format(d):''}catch(e){return ''}};
